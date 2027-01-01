@@ -5,7 +5,7 @@
 header{position:sticky;top:0;z-index:8;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:#fffdf9;border-bottom:2px solid #d4af37}header img{height:44px}
 button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#7b1c1c;color:#fff;padding:10px 16px}
 main{max-width:1000px;margin:auto;padding:12px}h2{font-size:18px;margin:22px 0 10px}
-#car{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}#car .t{flex:0 0 calc((100% - 30px)/3.5)}
+.car{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.car .t{flex:0 0 calc((100% - 30px)/3.5)}
 .g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.g{grid-template-columns:repeat(4,1fr)}}
 .t{position:relative;background:none;color:inherit;padding:0;border-radius:18px;text-align:left;min-width:0}
 .im{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-size:clamp(34px,11vw,72px);background:var(--c) center/cover}
@@ -20,13 +20,13 @@ input{width:100%;font:inherit;padding:12px;margin:5px 0;border:1px solid #d9cdb8
 input,select,textarea{font-size:16px!important}
 .frame{padding:6px;border-radius:22px;background:linear-gradient(135deg,#0c3b2d 0%,#1b7b61 18%,#a9e3d1 30%,#1b7b61 43%,#105040 58%,#1b7b61 70%,#7fcab3 82%,#1b7b61 90%,#0c3b2d 100%);box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 2px #0007}
 .frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#101314;pointer-events:none}
-#car{margin-top:14px}#q{margin:14px 0 8px;border-radius:30px}
-#cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#cats::-webkit-scrollbar,#car::-webkit-scrollbar{display:none}
+.car{margin-top:14px}#q{margin:14px 0 8px;border-radius:30px}
+#cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#cats::-webkit-scrollbar,.car::-webkit-scrollbar{display:none}
 #cats button{flex:0 0 calc((100% - 24px)/3.5);padding:10px 4px;font-size:13px;white-space:nowrap;background:#fff;color:#7b1c1c;border:1px solid #d4af37}
 #cats button[aria-pressed=true]{background:#7b1c1c;color:#fff}</style>
 <header><img src="/assets/link-logo.png" alt="LINK"><button id="bag">🛍️ <span id="n">0</span></button></header>
 <main><div class="frame"><video id="vid" src="/assets/welcome-2027.mp4" poster="/assets/welcome-2027.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="LINK welcomes 2027"></video></div>
-<div id="car"></div><input id="q" type="search" placeholder="Search products" aria-label="Search products"><div id="cats"></div><div id="list"></div></main><div class="sheet" id="sheet" hidden></div>
+<div class="car" id="car"></div><input id="q" type="search" placeholder="Search products" aria-label="Search products"><div id="cats"></div><div id="list"></div></main><div class="sheet" id="sheet" hidden></div>
 <script>
 const C={F:['F.L.A.M','#e9d5d0'],G:['Green Fever','#cfe6d8'],M:['Magazine','#f3e3b5'],P:['Partnerships','#d9dcef']};
 // id order: category, name, price (null = quote), icon, includes, why, star, price prefix/suffix
@@ -35,14 +35,15 @@ const $=s=>document.querySelector(s),R=n=>'R'+n.toLocaleString('en-ZA');
 const price=p=>p.price===null?'Quote':!p.price?'Free':(p.x=='from'?'From ':'')+R(p.price)+(p.x=='month'?'/mo':'');
 const im=p=>`<div class="im" style="--c:${C[p.c][1]}${p.img?`;background-image:url('${p.img}')`:''}">${p.img?'':p.icon}</div>`;
 const tile=p=>`<button class="t" data-p="${p.i}">${im(p)}${p.star?'<span class="star">★</span>':''}<b>${p.name}</b><span>${price(p)}</span></button>`;
-let cat='';
+let cat='',feat='';
 const list=()=>{const q=$('#q').value.trim().toLowerCase();
 const found=P.filter(p=>(!cat||p.c==cat)&&`${p.name} ${p.inc} ${C[p.c][0]}`.toLowerCase().includes(q));
-$('#list').innerHTML=Object.keys(C).map(k=>{const g=found.filter(p=>p.c==k);return g.length?`<h2>${C[k][0]}</h2><div class="g">${g.map(tile).join('')}</div>`:''}).join('')||'<p>No matches found.</p>';};
+$('#list').innerHTML=Object.keys(C).map(k=>{const g=found.filter(p=>p.c==k);return g.length?`<h2>${C[k][0]}</h2><div class="g">${g.map(tile).join('')}</div>${q?'':`<div class="car">${feat}</div>`}`:''}).join('')||'<p>No matches found.</p>';
+document.querySelectorAll('#list .car').forEach(live);};
 const chips=()=>$('#cats').innerHTML=[['','All'],...Object.entries(C).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k==cat}">${n}</button>`).join('');
 // the tiles are listed twice so the carousel can loop without a visible jump
 const draw=()=>{const t=P.filter(p=>p.star||p.c=='P'||[3,19,30].includes(p.i)).map(tile).join('');
-$('#car').innerHTML=t+t;chips();list();};
+feat=t+t;$('#car').innerHTML=feat;chips();list();};
 $('#q').oninput=list;
 let bag={};try{bag=JSON.parse(localStorage.linkBag||'{}')}catch{}
 const count=()=>{$('#n').textContent=Object.values(bag).reduce((a,b)=>a+b,0);try{localStorage.linkBag=JSON.stringify(bag)}catch{}};
@@ -62,20 +63,23 @@ else if(d.del){if(!--bag[d.del])delete bag[d.del];count();cart()}};
 document.onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=$('#msg');b.disabled=true;m.textContent='Sending…';
 try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(f)),bag})});if(!r.ok)throw 0;const j=await r.json();
 if(j.payUrl){m.textContent='Email sent. Opening payment…';location.href=j.payUrl}else if(j.total>0){m.textContent='Email sent. Online payment is not set up yet.'}else{m.textContent='Check your email';bag={};count()}}catch{m.textContent='Could not send. Try again.';b.disabled=false}};
-// slow, continuous glide; waits while someone is touching or scrolling it
-const car=$('#car'),SPEED=22; // pixels per second
-let hold=0,down=false,pos=0,last=0;
-const wait=()=>hold=Date.now()+2000;
-car.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')down=true});
-car.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')down=false});
-car.addEventListener('touchstart',()=>down=true,{passive:true});
-['touchend','touchcancel'].forEach(v=>car.addEventListener(v,()=>{down=false;wait()}));
-car.addEventListener('wheel',wait,{passive:true});
+// slow, continuous glide for every carousel; each one waits while someone is touching or scrolling it
+const SPEED=22; // pixels per second
+function live(c){c.hold=0;c.down=false;c.pos=0;
+const wait=()=>c.hold=Date.now()+2000;
+c.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')c.down=true});
+c.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')c.down=false});
+c.addEventListener('touchstart',()=>c.down=true,{passive:true});
+['touchend','touchcancel'].forEach(v=>c.addEventListener(v,()=>{c.down=false;wait()}));
+c.addEventListener('wheel',wait,{passive:true});}
+live($('#car'));
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-const glide=now=>{const dt=Math.min(now-last,50)/1000;last=now;const n=car.children.length/2;
-if(n){const loop=car.children[n].offsetLeft-car.children[0].offsetLeft;
-if(down||Date.now()<hold||!$('#sheet').hidden||still.matches)pos=car.scrollLeft;
-else{pos=(pos+SPEED*dt)%loop;car.scrollLeft=pos}}
+let last=0;
+const glide=now=>{const dt=Math.min(now-last,50)/1000;last=now;
+document.querySelectorAll('.car').forEach(c=>{const n=c.children.length/2;if(!n)return;
+const loop=c.children[n].offsetLeft-c.children[0].offsetLeft;
+if(c.down||Date.now()<c.hold||!$('#sheet').hidden||still.matches)c.pos=c.scrollLeft;
+else{c.pos=(c.pos+SPEED*dt)%loop;c.scrollLeft=c.pos}});
 requestAnimationFrame(glide)};
 requestAnimationFrame(glide);
 const vid=$('#vid');vid.muted=true;const play=()=>vid.play().catch(()=>{});play();
