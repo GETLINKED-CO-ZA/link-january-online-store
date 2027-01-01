@@ -9,7 +9,7 @@
     "why": "Get discovered online",
     "star": "",
     "x": "",
-    "img": "https://localbusinesssites.com/img/og-share.jpg"
+    "img": "/assets/products/starter-website.svg"
   },
   {
     "i": 1,
@@ -21,7 +21,7 @@
     "why": "Present services professionally",
     "star": "1",
     "x": "",
-    "img": "https://localbusinesssites.com/img/og-share.jpg"
+    "img": "/assets/products/business-website.svg"
   },
   {
     "i": 2,
@@ -33,7 +33,7 @@
     "why": "A bigger digital platform",
     "star": "",
     "x": "",
-    "img": "https://localbusinesssites.com/img/og-share.jpg"
+    "img": "/assets/products/advanced-website.svg"
   },
   {
     "i": 3,
@@ -45,7 +45,7 @@
     "why": "Professional visuals, small commitment",
     "star": "",
     "x": "",
-    "img": "https://atitoken.com/posts/ai-id-photo-prompt/cover_hu_30970184db9167e9.png"
+    "img": "/assets/products/quick-photography.svg"
   },
   {
     "i": 4,
@@ -57,7 +57,7 @@
     "why": "Visuals for social media",
     "star": "",
     "x": "",
-    "img": "https://atitoken.com/posts/ai-id-photo-prompt/cover_hu_30970184db9167e9.png"
+    "img": "/assets/products/mini-content-shoot.svg"
   },
   {
     "i": 5,
@@ -69,7 +69,7 @@
     "why": "Business, product and brand content",
     "star": "",
     "x": "",
-    "img": "https://images-pw.pixieset.com/site/BpYGdo/G3ALqJ/FotografLandshutfurBusinessfotografie-06835b4a-1500.png"
+    "img": "/assets/products/standard-photography.svg"
   },
   {
     "i": 6,
@@ -81,7 +81,7 @@
     "why": "Tell your brand story",
     "star": "",
     "x": "",
-    "img": "https://atitoken.com/posts/ai-id-photo-prompt/cover_hu_30970184db9167e9.png"
+    "img": "/assets/products/story-photography.svg"
   },
   {
     "i": 7,
@@ -93,7 +93,7 @@
     "why": "A recognisable identity",
     "star": "",
     "x": "from",
-    "img": "https://edesignify.com/images/5/blogs/1769640672large_best-design-templates-for-social-media-websites-branding.webp"
+    "img": "/assets/products/logo-design.svg"
   },
   {
     "i": 8,
@@ -105,7 +105,7 @@
     "why": "Show products professionally",
     "star": "",
     "x": "from",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/catalogue-design.svg"
   },
   {
     "i": 9,
@@ -117,31 +117,31 @@
     "why": "Stay visible",
     "star": "",
     "x": "month",
-    "img": "https://media.smallbiztrends.com/2026/02/ha6HQxQj-key-takeaways.jpg"
+    "img": "/assets/products/social-media.svg"
   },
   {
     "i": 10,
     "c": "F",
     "name": "Posters & Flyers",
-    "price": null,
+    "price": 400,
     "icon": "📰",
-    "inc": "Poster and flyer design",
+    "inc": "Poster design R400 each, flyer design R650 each",
     "why": "",
     "star": "",
-    "x": "",
-    "img": "https://edesignify.com/images/5/blogs/1769640672large_best-design-templates-for-social-media-websites-branding.webp"
+    "x": "from",
+    "img": "/assets/products/posters-flyers.svg"
   },
   {
     "i": 11,
     "c": "F",
     "name": "Social Graphics",
-    "price": null,
+    "price": 600,
     "icon": "🎨",
-    "inc": "Social media graphics",
+    "inc": "Single social media graphic",
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://edesignify.com/images/5/blogs/1769640672large_best-design-templates-for-social-media-websites-branding.webp"
+    "img": "/assets/products/social-graphics.svg"
   },
   {
     "i": 12,
@@ -153,7 +153,7 @@
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://media.smallbiztrends.com/2026/02/ha6HQxQj-key-takeaways.jpg"
+    "img": "/assets/products/campaign-support.svg"
   },
   {
     "i": 13,
@@ -165,67 +165,67 @@
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://media.smallbiztrends.com/2026/02/ha6HQxQj-key-takeaways.jpg"
+    "img": "/assets/products/content-creation.svg"
   },
   {
     "i": 14,
     "c": "F",
     "name": "Email Campaigns",
-    "price": null,
+    "price": 950,
     "icon": "✉️",
-    "inc": "Email marketing campaigns",
+    "inc": "One email campaign per month. Once-off setup (R850) is separate; third-party sending charges excluded",
     "why": "",
     "star": "",
-    "x": "",
-    "img": "https://media.smallbiztrends.com/2026/02/ha6HQxQj-key-takeaways.jpg"
+    "x": "month",
+    "img": "/assets/products/email-campaigns.svg"
   },
   {
     "i": 15,
     "c": "F",
     "name": "Google Profile",
-    "price": null,
+    "price": 950,
     "icon": "📍",
-    "inc": "Google Business Profile setup or optimisation",
+    "inc": "Google Business Profile setup or optimisation (once-off)",
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://localbusinesssites.com/img/og-share.jpg"
+    "img": "/assets/products/google-profile.svg"
   },
   {
     "i": 16,
     "c": "F",
     "name": "Landing Page",
-    "price": null,
+    "price": 2495,
     "icon": "📄",
-    "inc": "Landing page design",
+    "inc": "Lead-generation landing page with enquiry form and WhatsApp contact (once-off)",
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://localbusinesssites.com/img/og-share.jpg"
+    "img": "/assets/products/landing-page.svg"
   },
   {
     "i": 17,
     "c": "F",
     "name": "Online Store",
-    "price": null,
+    "price": 4495,
     "icon": "🛒",
-    "inc": "E-commerce website development",
+    "inc": "Online shop add-on for a website (website priced separately)",
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://localbusinesssites.com/img/og-share.jpg"
+    "img": "/assets/products/online-store.svg"
   },
   {
     "i": 18,
     "c": "F",
     "name": "Google Sites",
-    "price": null,
+    "price": 1495,
     "icon": "🧩",
-    "inc": "Google Sites website development",
+    "inc": "Google Sites setup (once-off)",
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://localbusinesssites.com/img/og-share.jpg"
+    "img": "/assets/products/google-sites.svg"
   },
   {
     "i": 19,
@@ -237,7 +237,7 @@
     "why": "Cleaner public spaces",
     "star": "",
     "x": "",
-    "img": "https://transform.octanecdn.com/cdn/https%3A/octanecdn.com/colorvisionprintingcom/colorvisionprintingcom_916024122.jpg"
+    "img": "/assets/products/green-fever-support.svg"
   },
   {
     "i": 20,
@@ -249,7 +249,7 @@
     "why": "Visible community impact",
     "star": "1",
     "x": "",
-    "img": "https://transform.octanecdn.com/cdn/https%3A/octanecdn.com/colorvisionprintingcom/colorvisionprintingcom_916024122.jpg"
+    "img": "/assets/products/business-sponsor.svg"
   },
   {
     "i": 21,
@@ -261,7 +261,7 @@
     "why": "Practical community work",
     "star": "",
     "x": "",
-    "img": "https://transform.octanecdn.com/cdn/https%3A/octanecdn.com/colorvisionprintingcom/colorvisionprintingcom_916024122.jpg"
+    "img": "/assets/products/5-person-clean-up.svg"
   },
   {
     "i": 22,
@@ -273,7 +273,7 @@
     "why": "Transform shared spaces",
     "star": "",
     "x": "",
-    "img": "https://transform.octanecdn.com/cdn/https%3A/octanecdn.com/colorvisionprintingcom/colorvisionprintingcom_916024122.jpg"
+    "img": "/assets/products/public-space-clean-up.svg"
   },
   {
     "i": 23,
@@ -285,7 +285,7 @@
     "why": "Paid participation",
     "star": "",
     "x": "",
-    "img": "https://transform.octanecdn.com/cdn/https%3A/octanecdn.com/colorvisionprintingcom/colorvisionprintingcom_916024122.jpg"
+    "img": "/assets/products/people-sponsorship.svg"
   },
   {
     "i": 24,
@@ -297,7 +297,7 @@
     "why": "Practical equipment",
     "star": "",
     "x": "",
-    "img": "https://transform.octanecdn.com/cdn/https%3A/octanecdn.com/colorvisionprintingcom/colorvisionprintingcom_916024122.jpg"
+    "img": "/assets/products/equipment-sponsorship.svg"
   },
   {
     "i": 25,
@@ -309,7 +309,7 @@
     "why": "Keep clean-ups running",
     "star": "",
     "x": "",
-    "img": "https://transform.octanecdn.com/cdn/https%3A/octanecdn.com/colorvisionprintingcom/colorvisionprintingcom_916024122.jpg"
+    "img": "/assets/products/resource-sponsorship.svg"
   },
   {
     "i": 26,
@@ -321,7 +321,7 @@
     "why": "Your own space",
     "star": "1",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/full-page-advert.svg"
   },
   {
     "i": 27,
@@ -333,7 +333,7 @@
     "why": "Smaller investment",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/quarter-page-advert.svg"
   },
   {
     "i": 28,
@@ -345,7 +345,7 @@
     "why": "Local stories",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/single-magazine.svg"
   },
   {
     "i": 29,
@@ -357,7 +357,7 @@
     "why": "Share with customers",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/reader-bundle.svg"
   },
   {
     "i": 30,
@@ -369,7 +369,7 @@
     "why": "Extend entrepreneurs' visibility",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/supporter-bundle.svg"
   },
   {
     "i": 31,
@@ -381,7 +381,7 @@
     "why": "Support local impact makers",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/impact-bundle.svg"
   },
   {
     "i": 32,
@@ -393,7 +393,7 @@
     "why": "Be discovered",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/directory-listing.svg"
   },
   {
     "i": 33,
@@ -405,7 +405,7 @@
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/enhanced-listing.svg"
   },
   {
     "i": 34,
@@ -417,7 +417,7 @@
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/featured-profile.svg"
   },
   {
     "i": 35,
@@ -429,7 +429,7 @@
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/founder-story.svg"
   },
   {
     "i": 36,
@@ -441,7 +441,7 @@
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/sponsored-feature.svg"
   },
   {
     "i": 37,
@@ -453,7 +453,7 @@
     "why": "",
     "star": "",
     "x": "",
-    "img": "https://images.unsplash.com/photo-1499725144476-a35e60e41ab8?fm=jpg&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cmVhZGluZyUyMG1hZ2F6aW5lfGVufDB8fDB8fHww&ixlib=rb-4.1.0&q=60&w=1200"
+    "img": "/assets/products/distribution-partner.svg"
   },
   {
     "i": 38,
@@ -465,7 +465,7 @@
     "why": "Entry into the LINK network",
     "star": "",
     "x": "",
-    "img": "https://media.smallbiztrends.com/2026/02/ha6HQxQj-key-takeaways.jpg"
+    "img": "/assets/products/small-business-support.svg"
   },
   {
     "i": 39,
@@ -477,7 +477,7 @@
     "why": "Promotion with impact",
     "star": "",
     "x": "",
-    "img": "https://media.smallbiztrends.com/2026/02/ha6HQxQj-key-takeaways.jpg"
+    "img": "/assets/products/impact-partnership.svg"
   },
   {
     "i": 40,
@@ -489,6 +489,6 @@
     "why": "Broad presence, local development",
     "star": "",
     "x": "",
-    "img": "https://media.smallbiztrends.com/2026/02/ha6HQxQj-key-takeaways.jpg"
+    "img": "/assets/products/change-maker.svg"
   }
 ]
