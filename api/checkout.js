@@ -27,5 +27,5 @@ export default async function handler(req,res){try{
     await send({to:[{email:FOUNDER}],replyTo:{email},subject:`New cart ${ref}`,htmlContent:emailHTML({...p,payUrl:'',subject:'New cart selection',message:`${p.clientName}\n${email}\n${p.contactNumber}`},site),attachment});
     await saveRecord({reference:ref,type:'quotation',clientName:p.clientName,total,recipients:[email],sentAt:new Date().toISOString()});
   }catch(e){console.error(e)}
-  res.json({ok:true,reference:ref});
+  res.json({ok:true,reference:ref,total,payUrl:p.payUrl||''});
 }catch(e){console.error(e);res.status(500).json({error:'Could not send'})}}

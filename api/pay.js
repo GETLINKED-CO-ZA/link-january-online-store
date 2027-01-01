@@ -35,8 +35,8 @@ export default async function handler(req,res){
     const {t,reference}=req.query;
     if(reference){
       const done=await confirm(req,reference);
-      return done?page(res,200,'Thank you, payment received',`${money(done.amount)} for ${done.ref}.`)
-        :page(res,200,'Payment not completed','No successful payment was found. You can use the Pay button again.');
+      if(done){res.writeHead(302,{Location:'/thanks'});return res.end()}
+      return page(res,200,'Payment not completed','No successful payment was found. You can use the Pay button again.');
     }
     const d=t&&readToken(t);
     if(!d)return page(res,400,'This payment link is not valid','Please contact LINK for a new one.');
