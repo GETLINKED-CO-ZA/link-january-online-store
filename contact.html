@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact us | LINK</title>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css">
+<header class="top"><a href="/"><img src="/assets/link-logo.png" alt="LINK"></a><a href="/">Back to catalogue</a></header>
+<main class="doc"><h1>Contact us</h1><p>Send us your question or problem. A screenshot helps.</p>
+<form id="cf"><label>Name<input name="name" required maxlength="60" autocomplete="given-name"></label><label>Surname<input name="surname" required maxlength="60" autocomplete="family-name"></label>
+<label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label><label>Number<input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+<label>Message<textarea name="message" rows="6" required maxlength="3000"></textarea></label>
+<label>Attachment (optional: PNG, JPG or PDF, up to 3 MB)<input id="file" type="file" accept=".png,.jpg,.jpeg,.pdf"></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p>We use these details to answer you. See our <a href="/privacy">Privacy Policy</a>.</p><button>Send message</button><p id="msg" role="status"></p></form>
+<script>
+cf.onsubmit=async e=>{e.preventDefault();const b=cf.querySelector('button'),f=file.files[0];
+if(f&&f.size>3*1024*1024){msg.textContent='That file is over 3 MB. Choose a smaller one.';return}
+b.disabled=true;msg.textContent='Sending…';
+try{const data=Object.fromEntries(new FormData(cf));
+if(f)data.file={name:f.name,content:await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)})};
+const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+if(!r.ok)throw r.status;cf.reset();msg.textContent='Message sent.'}
+catch(s){msg.textContent=s===429?'Too many messages. Try again in 15 minutes.':'Could not send. Try again or email office@getlinked.co.za.'}
+b.disabled=false};
+</script></main><script src="/assets/footer.js"></script></html>

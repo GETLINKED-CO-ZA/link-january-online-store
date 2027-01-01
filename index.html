@@ -85,4 +85,4 @@ requestAnimationFrame(glide);
 const vid=$('#vid');vid.muted=true;const play=()=>vid.play().catch(()=>{});play();
 document.addEventListener('pointerdown',play);document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
 fetch('/api/data').then(r=>r.json()).then(d=>{P=d;draw();count()});
-</script></html>
+</script><link rel="stylesheet" href="/assets/site.css"><script src="/assets/footer.js"></script></html>
