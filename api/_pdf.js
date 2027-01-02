@@ -139,8 +139,8 @@ export function pdfBuffer(p){
         d.switchToPage(i);d.page.margins.bottom=0;
         const top=PAGE_H-102,line={width:W,align:'center',lineBreak:false};
         rule(top,C.gold,1);
-        text('LINK is a ecosystem connected through projects, media, community, and impact.',L,top+12,{size:8,color:C.muted,...line});
-        text('A civic moment that advances other.',L,top+23,{size:8,color:C.muted,...line});
+        text('LINK is an ecosystem connected through projects, media, impact, and community.',L,top+12,{size:8,color:C.muted,...line});
+        text('A movement to advance communities. ADVANCE YOUR WORLD',L,top+23,{size:8,color:C.muted,...line});
         text('Contact LINK',L,top+40,{font:BOLD,size:8.5,color:C.teal,...line});
         text('office@getlinked.co.za  •  www.getlinked.co.za  •  +27 74 571 8332',L,top+53,{size:8,...line});
         text('GET LINK (PTY) LTD',L,top+66,{font:BOLD,size:7.5,color:C.wine,characterSpacing:.8,...line});

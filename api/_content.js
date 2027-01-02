@@ -8,7 +8,7 @@ export const help={
   'green-fever-payout':'This statement records the Green Fever project worker payout for the work listed. Please review the details and contact LINK if any information needs correction.',
   'payment-reminder':'This is a friendly reminder that the payment shown remains outstanding. If payment has already been made, please send proof of payment so that our records can be updated.'
 };
-export const bank=[['Bank','FNB'],['Account type','Business / Savings'],['Account name','LINK (pty) LTD'],['Account number','63188345079'],['Branch code','256405'],['SWIFT code','FIRNZAJJ']];
+export const bank=[['Bank','FNB'],['Account type','Business / Savings'],['Account name','GET LINK (PTY) LTD'],['Account number','63188345079'],['Branch code','256405'],['SWIFT code','FIRNZAJJ']];
 export const regNo='2025/963346/07';
 export const money=n=>'R '+(Number(n)||0).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2});
 export const shortDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[3]}.${m[2]}.${m[1].slice(2)}`:''};
