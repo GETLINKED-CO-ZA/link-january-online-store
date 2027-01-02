@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact us | LINK</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><title>Contact us | LINK</title>
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css">
 <header class="top"><a href="/"><img src="/assets/link-logo.png" alt="LINK"></a><a href="/">Back to catalogue</a></header>
 <main class="doc"><h1>Contact us</h1><p>Send us your question or problem. A screenshot helps.</p>
@@ -9,13 +9,14 @@
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p>We use these details to answer you. See our <a href="/privacy">Privacy Policy</a>.</p><button>Send message</button><p id="msg" role="status"></p></form>
 <script>
+const about=new URLSearchParams(location.search).get('about');if(about)cf.elements.message.value=`Let's talk about ${about}. `;
 cf.onsubmit=async e=>{e.preventDefault();const b=cf.querySelector('button'),f=file.files[0];
 if(f&&f.size>3*1024*1024){msg.textContent='That file is over 3 MB. Choose a smaller one.';return}
 b.disabled=true;msg.textContent='Sending…';
 try{const data=Object.fromEntries(new FormData(cf));
 if(f)data.file={name:f.name,content:await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)})};
 const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-if(!r.ok)throw r.status;cf.reset();msg.textContent='Message sent.'}
+if(!r.ok)throw r.status;cf.reset();msg.textContent='Thank you! An agent will be in contact with you soon.'}
 catch(s){msg.textContent=s===429?'Too many messages. Try again in 15 minutes.':'Could not send (error '+(Number(s)||'network')+'). Try again or email office@getlinked.co.za.'}
 b.disabled=false};
 </script></main><script src="/assets/footer.js"></script></html>

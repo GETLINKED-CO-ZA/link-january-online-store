@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LINK Catalogue</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><title>LINK Catalogue</title><meta name="description" content="LINK: websites, branding, media and community partnerships for your business. Advance your world.">
 <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fffdf9;color:#2d2926;font:15px Gelasio,Georgia,serif}
 header{position:sticky;top:0;z-index:8;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;background:#fffdf9;border-bottom:2px solid #d4af37}header img{height:44px}
 button{font:inherit;cursor:pointer;border:0;border-radius:30px;background:#7b1c1c;color:#fff;padding:10px 16px}
-main{max-width:1000px;margin:auto;padding:12px}h2{font-size:18px;margin:22px 0 10px}
+main{padding:12px}h2{font-size:18px;margin:22px 0 10px}
 .car{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.car .t{flex:0 0 calc((100% - 30px)/3.5)}
 .g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:700px){.g{grid-template-columns:repeat(4,1fr)}}
 .t{position:relative;background:none;color:inherit;padding:0;border-radius:18px;text-align:left;min-width:0}
@@ -18,12 +18,17 @@ input{width:100%;font:inherit;padding:12px;margin:5px 0;border:1px solid #d9cdb8
 .drop{position:fixed;z-index:9;width:26px;height:26px;margin:-13px;border-radius:50%;background:#7b1c1c;border:2px solid #d4af37;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.star{animation:none}}
 input,select,textarea{font-size:16px!important}
-.frame{padding:6px;border-radius:22px;background:linear-gradient(135deg,#0c3b2d 0%,#1b7b61 18%,#a9e3d1 30%,#1b7b61 43%,#105040 58%,#1b7b61 70%,#7fcab3 82%,#1b7b61 90%,#0c3b2d 100%);box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 2px #0007}
+.frame{max-width:976px;margin:auto;padding:6px;border-radius:22px;background:linear-gradient(135deg,#0c3b2d 0%,#1b7b61 18%,#a9e3d1 30%,#1b7b61 43%,#105040 58%,#1b7b61 70%,#7fcab3 82%,#1b7b61 90%,#0c3b2d 100%);box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 2px #0007}
 .frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:#101314;pointer-events:none}
 .car{margin-top:14px}#q{margin:14px 0 8px;border-radius:30px}
 #cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#cats::-webkit-scrollbar,.car::-webkit-scrollbar{display:none}
 #cats button{flex:0 0 calc((100% - 24px)/3.5);padding:10px 4px;font-size:13px;white-space:nowrap;background:#fff;color:#7b1c1c;border:1px solid #d4af37}
-#cats button[aria-pressed=true]{background:#7b1c1c;color:#fff}</style>
+#cats button[aria-pressed=true]{background:#7b1c1c;color:#fff}
+@media(min-width:700px){main{padding:12px 28px}.g{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.car .t{flex-basis:max(220px,calc((100% - 70px)/7))}#q{display:block;max-width:976px;margin-inline:auto}#cats{justify-content:center}#cats button{flex-basis:160px}}
+.cta{display:inline-block;background:#7b1c1c;color:#fff;border-radius:30px;padding:10px 20px;text-decoration:none}
+#pop{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90vw,390px);max-height:90vh;overflow:auto;padding:30px 24px 22px;text-align:center;border-radius:28px;background:rgba(255,253,249,.5);backdrop-filter:blur(14px) saturate(1.8);-webkit-backdrop-filter:blur(14px) saturate(1.8);border:1px solid #fff;box-shadow:inset 0 1px 12px #fff,0 20px 60px #0004;animation:rise 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translate(-50%,100vh)}}#pop h2{margin:0 0 8px;font-size:23px;color:#7b1c1c}#pop .x{position:absolute;top:8px;right:8px;width:34px;height:34px;padding:0;background:#fff9;color:#7b1c1c;border:1px solid #d4af37}#pop small{display:block;margin-top:8px}
+@media(prefers-reduced-motion:reduce){#pop{animation:none}}</style>
 <header><img src="/assets/link-logo.png" alt="LINK"><button id="bag">🛍️ <span id="n">0</span></button></header>
 <main><div class="frame"><video id="vid" src="/assets/welcome-2027.mp4" poster="/assets/welcome-2027.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="LINK welcomes 2027"></video></div>
 <div class="car" id="car"></div><input id="q" type="search" placeholder="Search products" aria-label="Search products"><div id="cats"></div><div id="list"></div></main><div class="sheet" id="sheet" hidden></div>
@@ -34,6 +39,7 @@ let P=[];
 const $=s=>document.querySelector(s),R=n=>'R'+n.toLocaleString('en-ZA');
 const price=p=>p.price===null?'Quote':!p.price?'Free':(p.x=='from'?'From ':'')+R(p.price)+(p.x=='month'?'/mo':'');
 const im=p=>`<div class="im" style="--c:${C[p.c][1]}${p.img?`;background-image:url('${p.img}')`:''}">${p.img?'':p.icon}</div>`;
+const talk=p=>p.price===null||p.c=='P';
 const tile=p=>`<button class="t" data-p="${p.i}">${im(p)}${p.star?'<span class="star">★</span>':''}<b>${p.name}</b><span>${price(p)}</span></button>`;
 let cat='',feat='';
 const list=()=>{const q=$('#q').value.trim().toLowerCase();
@@ -47,9 +53,9 @@ feat=t+t;$('#car').innerHTML=feat;chips();list();};
 $('#q').oninput=list;
 let bag={};try{bag=JSON.parse(localStorage.linkBag||'{}')}catch{}
 const count=()=>{$('#n').textContent=Object.values(bag).reduce((a,b)=>a+b,0);try{localStorage.linkBag=JSON.stringify(bag)}catch{}};
-const sheet=h=>{const s=$('#sheet');s.innerHTML=`<div><button data-x>✕</button>${h}</div>`;s.hidden=false;s.scrollTop=0};
+const sheet=h=>{const s=$('#sheet');if(s.hidden)history.pushState({sheet:1},'');s.innerHTML=`<div><button data-x>✕</button>${h}</div>`;s.hidden=false;s.scrollTop=0};
 function open(p){const r=P.filter(q=>q.c==p.c&&q!=p).sort((a,b)=>Math.abs(a.i-p.i)-Math.abs(b.i-p.i)).slice(0,2);
-sheet(`<div style="margin-top:10px">${im(p)}</div><div class="row"><h2>${p.name}</h2><b>${price(p)}</b></div><p>✔ ${p.inc}</p><p>${p.why||''}</p><button data-add="${p.i}">${p.price===null?'Request quote':'Add to bag'}</button><h2>Recommended for you</h2><div class="g">${r.map(tile).join('')}</div>`)}
+sheet(`<div style="margin-top:10px">${im(p)}</div><div class="row"><h2>${p.name}</h2><b>${price(p)}</b></div><p>✔ ${p.inc}</p><p>${p.why||''}</p>${talk(p)?`<a class="cta" href="/contact?about=${encodeURIComponent(p.name)}">Let's talk</a>`:`<button data-add="${p.i}">Add to bag</button>`}<h2>Recommended for you</h2><div class="g">${r.map(tile).join('')}</div>`)}
 function cart(){const it=Object.entries(bag).filter(([i])=>P[i]).map(([i,q])=>({p:P[i],q}));const total=it.reduce((s,{p,q})=>s+(p.price||0)*q,0);
 sheet(it.length?it.map(({p,q})=>`<div class="row"><span>${p.icon} ${p.name} × ${q}<br><small>${price(p)}</small></span><button data-del="${p.i}" aria-label="Remove">−</button></div>`).join('')+`<div class="row"><b>Total</b><b>${R(total)}</b></div><form><input name="name" placeholder="Name" required><input name="email" type="email" placeholder="Email" required><input name="phone" type="tel" placeholder="Phone" required><button>Proceed</button><p id="msg" role="status"></p></form>`:'<h2>Bag empty</h2>')}
 function fly(from,to,done){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return done();const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),x=a.x+a.width/2,y=a.y+a.height/2,dx=b.x+b.width/2-x,dy=b.y+b.height/2-y,d=document.createElement('div');d.className='drop';d.style.cssText=`left:${x}px;top:${y}px`;document.body.append(d);
@@ -57,7 +63,7 @@ const at=t=>[dx*t,dy*t-Math.sin(Math.PI*t)*90],frames=Array.from({length:31},(_,
 d.animate(frames,{duration:550}).onfinish=()=>{d.remove();done()}}
 document.onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if('cat'in d){cat=d.cat;const x=$('#cats').scrollLeft;chips();$('#cats').scrollLeft=x;list()}
-else if(d.p)open(P[d.p]);else if('x'in d)$('#sheet').hidden=true;else if(t.id=='bag')cart();
+else if(d.p)open(P[d.p]);else if('x'in d)history.back();else if(t.id=='bag')cart();
 else if(d.add)fly(t,$('#bag'),()=>{bag[d.add]=(bag[d.add]||0)+1;count();const b=$('#bag');b.classList.remove('wob');void b.offsetWidth;b.classList.add('wob')});
 else if(d.del){if(!--bag[d.del])delete bag[d.del];count();cart()}};
 document.onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=$('#msg');b.disabled=true;m.textContent='Sending…';
@@ -84,5 +90,14 @@ requestAnimationFrame(glide)};
 requestAnimationFrame(glide);
 const vid=$('#vid');vid.muted=true;const play=()=>vid.play().catch(()=>{});play();
 document.addEventListener('pointerdown',play);document.addEventListener('visibilitychange',()=>{if(!document.hidden)play()});
-fetch('/api/data').then(r=>r.json()).then(d=>{P=d;draw();count()});
+addEventListener('popstate',()=>$('#sheet').hidden=true);
+fetch('/api/data').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{P=d;for(const k in bag)if(!P[k]||talk(P[k]))delete bag[k];draw();count()}).catch(()=>$('#list').innerHTML='<p>The catalogue could not load. Please refresh the page.</p>');
+const seen=()=>{try{return sessionStorage.linkPop}catch{}};
+if(!seen())fetch('/api/data?popup=1').then(r=>r.json()).then(c=>{if(!c.on)return;setTimeout(()=>{
+const d=document.createElement('div');d.id='pop';d.setAttribute('role','dialog');d.setAttribute('aria-label','Announcement');
+d.innerHTML='<button class="x" aria-label="Close">✕</button><h2></h2><p></p><form><input type="email" placeholder="Your email" aria-label="Your email" required><button></button><small>By joining you agree to receive LINK emails. Unsubscribe any time. <a href="/privacy">Privacy</a></small></form><p><b>ADVANCE YOUR WORLD</b></p>';
+d.querySelector('h2').textContent=c.title;d.querySelector('p').textContent=c.text;const f=d.querySelector('form'),b=f.querySelector('button');b.textContent=c.button;
+d.querySelector('.x').onclick=()=>d.remove();
+f.onsubmit=async e=>{e.preventDefault();e.stopPropagation();b.disabled=true;try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({join:true,email:f.querySelector('input').value})});if(!r.ok)throw 0;f.textContent='Welcome to the ecosystem!'}catch{b.disabled=false;b.textContent='Could not join. Try again'}};
+document.body.append(d);try{sessionStorage.linkPop=1}catch{}},c.seconds*1000)}).catch(()=>{});
 </script><link rel="stylesheet" href="/assets/site.css"><script src="/assets/footer.js"></script></html>
